@@ -29,6 +29,7 @@ public class GUI implements ActionListener {
   JButton encode = new JButton();
   JTextArea encodableText = new JTextArea();
 
+  Map<String, String> bCodeMap = new HashMap<>();
   public GUI() {
     // Instance_Init to define Screen dimensions, add buttons and textareas for Encoding and Decoding
     this.encode.setMaximumSize(new Dimension(800, 200));
@@ -63,11 +64,15 @@ public class GUI implements ActionListener {
       }
       else {
         long encodeStartTime = System.currentTimeMillis();
-        FrequencyCounter.count(this.encodableText.getText());
         storedMap = FrequencyCounter.count(encodableText.getText());
-        HuffmanTree.buildTree(storedMap);
+        HuffmanNode root = HuffmanTree.buildTree(storedMap);
+        bCodeMap = HuffmanTree.codeBuilder(root);
+        Encoder.encoding(encodableText.getText(), bCodeMap);
+
+        System.out.println(Encoder.encoding(encodableText.getText(), bCodeMap));
+
         long encodeEndTime = System.currentTimeMillis();
-        long encodeTotalTime = (encodeEndTime - encodeStartTime) ;
+        long encodeTotalTime = (encodeEndTime - encodeStartTime);
         System.out.println("Total encoding time in milliseconds: " + encodeTotalTime);
       }
     }

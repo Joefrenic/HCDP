@@ -2,4 +2,5 @@ com/example/GUI.class
 com/example/HuffmanNode.class
 com/example/FrequencyCounter.class
 com/example/Main.class
+com/example/Encoder.class
 com/example/HuffmanTree.class
