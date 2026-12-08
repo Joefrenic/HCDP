@@ -5,16 +5,21 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.HashMap;
+import java.util.Map;
+
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JTextArea;
+import javax.swing.WindowConstants;
 
 public class GUI implements ActionListener {
   JFrame screen = new JFrame();
   JPanel textPanel = new JPanel();
+  Map<String, Integer> storedMap = new HashMap<>();
   FrequencyCounter freq = new FrequencyCounter();
 
   JButton encode = new JButton();
@@ -42,15 +47,20 @@ public class GUI implements ActionListener {
     this.screen.setSize(1920, 1080);
     this.screen.setResizable(true);
     this.screen.setVisible(true);
-    this.screen.setDefaultCloseOperation(3);
+    this.screen.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
   }
 
   public void actionPerformed(ActionEvent e) {
     if (e.getSource() == this.encode) {
+      if(encode.getText().equals("")){
+        System.out.println("Line Empty!");
+      }
+      else {
       freq.count(this.encodableText.getText());
-      System.out.println(freq.frequencies);
+      storedMap = freq.count(encodableText.getText());
+      HuffmanTree.buildTree(storedMap);
+      }
     }
-
   }
 }
 
