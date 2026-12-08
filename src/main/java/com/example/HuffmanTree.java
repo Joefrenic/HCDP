@@ -1,11 +1,9 @@
 package com.example;
 
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.Map;
 import java.util.PriorityQueue;
-import com.example.FrequencyCounter;
-
-import com.example.FrequencyCounter;
 
 class HuffmanNode {
   private String substring;
@@ -29,8 +27,20 @@ class HuffmanNode {
     this.right = right;
   }
 
-  public int getFrequency(){
+  public int getFrequency() {
     return frequency;
+  }
+
+  public String getSubstring() {
+    return substring;
+  }
+
+  public HuffmanNode getLeft() {
+    return left;
+  }
+
+  public HuffmanNode getRight() {
+    return right;
   }
 }
 
@@ -53,5 +63,32 @@ public class HuffmanTree {
     }
     HuffmanNode root = pQueue.poll();
     return root;
+  }
+
+  public static Map<String, String> codeBuilder(HuffmanNode z){
+    String emptyString = "";
+    Map<String, String> codeMap = new HashMap<>();
+    if(z == null){
+      return codeMap;
+    }
+    else {
+      codeBuilderHelper(z, emptyString, codeMap);
+      return codeMap;
+    }
+  }
+
+  public static void codeBuilderHelper(HuffmanNode x, String s, Map<String, String> codeMap){
+    if(x.getLeft() != null){
+      codeBuilderHelper(x.getLeft(), s + "0", codeMap);
+      codeBuilderHelper(x.getRight(), s + "1", codeMap);
+    }
+    else {
+      if(s.equals("")){
+        codeMap.put(x.getSubstring(), "0");
+      }
+      else {
+        codeMap.put(x.getSubstring(), s);
+      }
+    }
   }
 }

@@ -12,7 +12,6 @@ public class FrequencyCounter {
       String key = text.substring(i, i + 1);
       frequencies.put(key, (Integer) frequencies.getOrDefault(key, 0) + 1);
     }
-    System.out.println(frequencies);
     return frequencies;
   }
 }

@@ -56,9 +56,10 @@ public class GUI implements ActionListener {
         System.out.println("Line Empty!");
       }
       else {
-      freq.count(this.encodableText.getText());
-      storedMap = freq.count(encodableText.getText());
-      HuffmanTree.buildTree(storedMap);
+        freq.count(this.encodableText.getText());
+        storedMap = freq.count(encodableText.getText());
+        System.out.println(storedMap);
+        HuffmanTree.buildTree(storedMap);
       }
     }
   }
