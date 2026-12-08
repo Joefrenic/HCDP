@@ -1,10 +1,14 @@
 package com.example;
 
+import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.GridLayout;
+import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.sql.Time;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -13,6 +17,7 @@ import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.WindowConstants;
 
@@ -20,32 +25,33 @@ public class GUI implements ActionListener {
   JFrame screen = new JFrame();
   JPanel textPanel = new JPanel();
   Map<String, Integer> storedMap = new HashMap<>();
-  FrequencyCounter freq = new FrequencyCounter();
 
   JButton encode = new JButton();
   JTextArea encodableText = new JTextArea();
 
   public GUI() {
-    this.encode.setPreferredSize(new Dimension(1920, 200));
-    this.encode.setMaximumSize(new Dimension(1920, 200));
+    // Instance_Init to define Screen dimensions, add buttons and textareas for Encoding and Decoding
+    this.encode.setMaximumSize(new Dimension(800, 200));
     this.encode.setText("Encode");
     this.encode.setFont(new Font("Calibri", 1, 44));
+    this.encode.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+    this.encode.setMargin(new Insets(0, 0, 0, 0));
     this.encode.addActionListener(this);
 
-    this.encodableText.setPreferredSize(new Dimension(1920, 200));
-    this.encodableText.setMaximumSize(new Dimension(1920, 200));
     this.encodableText.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+    this.encodableText.setMargin(new Insets(0, 0, 0, 0));
     this.encodableText.setFont(new Font("Times New Roman", 1, 22));
 
     this.screen.add(this.textPanel);
 
-    this.textPanel.setLayout(new BoxLayout(this.textPanel, 1));
-    this.textPanel.add(this.encodableText);
+    JScrollPane textScroll = new JScrollPane(encodableText);
+    this.textPanel.setLayout(new GridLayout(0, 1));
+    this.textPanel.add(textScroll);
     this.textPanel.add(this.encode);
 
     this.screen.setTitle("HCDP Screen");
     this.screen.setSize(1920, 1080);
-    this.screen.setResizable(true);
+    this.screen.setResizable(false);
     this.screen.setVisible(true);
     this.screen.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
   }
@@ -56,10 +62,13 @@ public class GUI implements ActionListener {
         System.out.println("Line Empty!");
       }
       else {
-        freq.count(this.encodableText.getText());
-        storedMap = freq.count(encodableText.getText());
-        System.out.println(storedMap);
+        long encodeStartTime = System.currentTimeMillis();
+        FrequencyCounter.count(this.encodableText.getText());
+        storedMap = FrequencyCounter.count(encodableText.getText());
         HuffmanTree.buildTree(storedMap);
+        long encodeEndTime = System.currentTimeMillis();
+        long encodeTotalTime = (encodeEndTime - encodeStartTime) ;
+        System.out.println("Total encoding time in milliseconds: " + encodeTotalTime);
       }
     }
   }
