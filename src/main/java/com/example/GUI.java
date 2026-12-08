@@ -52,7 +52,7 @@ public class GUI implements ActionListener {
 
   public void actionPerformed(ActionEvent e) {
     if (e.getSource() == this.encode) {
-      if(encode.getText().equals("")){
+      if(encodableText.getText().equals("")){
         System.out.println("Line Empty!");
       }
       else {
