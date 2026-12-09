@@ -34,14 +34,12 @@ public class GUI implements ActionListener {
     // Instance_Init to define Screen dimensions, add buttons and textareas for Encoding and Decoding
     this.encode.setMaximumSize(new Dimension(800, 200));
     this.encode.setText("Encode");
-    this.encode.setFont(new Font("Calibri", 1, 44));
+    this.encode.setFont(new Font("Calibri", 1, 60));
     this.encode.setBorder(BorderFactory.createLineBorder(Color.BLACK));
-    this.encode.setMargin(new Insets(0, 0, 0, 0));
     this.encode.addActionListener(this);
 
     this.encodableText.setBorder(BorderFactory.createLineBorder(Color.BLACK));
-    this.encodableText.setMargin(new Insets(0, 0, 0, 0));
-    this.encodableText.setFont(new Font("Times New Roman", 1, 22));
+    this.encodableText.setFont(new Font("Times New Roman", 1, 34));
 
     this.screen.add(this.textPanel);
 
@@ -64,6 +62,7 @@ public class GUI implements ActionListener {
       }
       else {
         long encodeStartTime = System.currentTimeMillis();
+
         storedMap = FrequencyCounter.count(encodableText.getText());
         HuffmanNode root = HuffmanTree.buildTree(storedMap);
         bCodeMap = HuffmanTree.codeBuilder(root);
