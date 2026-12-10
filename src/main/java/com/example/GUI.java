@@ -22,31 +22,42 @@ import javax.swing.JTextArea;
 import javax.swing.WindowConstants;
 
 public class GUI implements ActionListener {
-  JFrame screen = new JFrame();
-  JPanel textPanel = new JPanel();
-  Map<String, Integer> storedMap = new HashMap<>();
+  private JFrame screen = new JFrame();
+  private JPanel textPanel = new JPanel();
 
-  JButton encode = new JButton();
-  JTextArea encodableText = new JTextArea();
+  private Map<String, Integer> storedMap = new HashMap<>();
+
+  private String encoded;
+
+  private JButton encode = new JButton();
+  private JButton decode = new JButton();
+  private JTextArea encodableText = new JTextArea();
 
   Map<String, String> bCodeMap = new HashMap<>();
   public GUI() {
     // Instance_Init to define Screen dimensions, add buttons and textareas for Encoding and Decoding
-    this.encode.setMaximumSize(new Dimension(800, 200));
     this.encode.setText("Encode");
     this.encode.setFont(new Font("Calibri", 1, 60));
     this.encode.setBorder(BorderFactory.createLineBorder(Color.BLACK));
     this.encode.addActionListener(this);
 
+    this.decode.setText("Decode");
+    this.decode.setFont(new Font("Calibri", 1, 60));
+    this.decode.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+    this.decode.addActionListener(this);
+
     this.encodableText.setBorder(BorderFactory.createLineBorder(Color.BLACK));
     this.encodableText.setFont(new Font("Times New Roman", 1, 34));
+    this.encodableText.setLineWrap(true);
+    this.encodableText.setWrapStyleWord(true);
 
     this.screen.add(this.textPanel);
 
     JScrollPane textScroll = new JScrollPane(encodableText);
-    this.textPanel.setLayout(new GridLayout(0, 1));
+    this.textPanel.setLayout(new GridLayout(0, 2));
     this.textPanel.add(textScroll);
     this.textPanel.add(this.encode);
+    this.textPanel.add(this.decode);
 
     this.screen.setTitle("HCDP Screen");
     this.screen.setSize(1920, 1080);
@@ -57,22 +68,44 @@ public class GUI implements ActionListener {
 
   public void actionPerformed(ActionEvent e) {
     if (e.getSource() == this.encode) {
-      if(encodableText.getText().equals("")){
+      if(encodableText.getText().equals("")) {
         System.out.println("Line Empty!");
       }
       else {
         long encodeStartTime = System.currentTimeMillis();
 
-        storedMap = FrequencyCounter.count(encodableText.getText());
+        this.storedMap = FrequencyCounter.count(encodableText.getText());
         HuffmanNode root = HuffmanTree.buildTree(storedMap);
-        bCodeMap = HuffmanTree.codeBuilder(root);
-        Encoder.encoding(encodableText.getText(), bCodeMap);
+        this.bCodeMap = HuffmanTree.codeBuilder(root);
+        this.encoded = Encoder.encoding(encodableText.getText(), bCodeMap);
 
-        System.out.println(Encoder.encoding(encodableText.getText(), bCodeMap));
+        System.out.println(Encoder.encoding(encodableText.getText(), this.bCodeMap));
 
         long encodeEndTime = System.currentTimeMillis();
         long encodeTotalTime = (encodeEndTime - encodeStartTime);
         System.out.println("Total encoding time in milliseconds: " + encodeTotalTime);
+      }
+    }
+
+    else if (e.getSource() == this.decode) {
+      try {
+      if (this.encoded == null || this.encodableText.getText().equals("")) {
+        System.out.println("Can't decode nothing");
+      }
+      else {
+        long decodeStartTime = System.currentTimeMillis();
+
+        Decoder.decoding(this.encoded, this.bCodeMap);
+
+        System.out.println(Decoder.decoding(this.encoded, this.bCodeMap));
+
+        long decodeEndTime = System.currentTimeMillis();
+        long decodeTotalTime = decodeEndTime - decodeStartTime;
+        System.out.println("Total decoding time in milliseconds: " + decodeTotalTime);
+      }
+      }
+      catch (NullPointerException npe) {
+        npe.printStackTrace();
       }
     }
   }
